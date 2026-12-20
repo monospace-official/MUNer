@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-subtle: var(--bg-surface-subtle);
+  --color-ink: var(--text-ink);
+  --color-ink-muted: var(--text-ink-muted);
+  --color-ink-soft: var(--text-ink-soft);
+  --color-hairline: var(--border-hairline);
+  --color-accent: var(--color-primary);
+  --color-accent-ink: var(--color-primary-ink);
+  --color-accent-soft: var(--color-primary-soft);
+  --color-danger: var(--color-red-line);
+  --color-danger-soft: var(--color-red-line-soft);
+  --color-sage: var(--color-positive);
+  --color-sage-soft: var(--color-positive-soft);
+  --color-amber: var(--color-sample);
+  --color-amber-soft: var(--color-sample-soft);
+}
+
+:root {
+  --bg-canvas: #f5f6f8;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #eff1f5;
+  --text-ink: #11161f;
+  --text-ink-muted: #4b5563;
+  --text-ink-soft: #6b7280;
+  --border-hairline: #e2e6ec;
+  --color-primary: #1a4b84;
+  --color-primary-ink: #ffffff;
+  --color-primary-soft: #ebf1f8;
+  --color-red-line: #9e2a2b;
+  --color-red-line-soft: #fdf2f2;
+  --color-positive: #1d6a4c;
+  --color-positive-soft: #eef7f3;
+  --color-sample: #8a5308;
+  --color-sample-soft: #fdf6e8;
+}
+
+.dark {
+  --bg-canvas: #0e1319;
+  --bg-surface: #151b23;
+  --bg-surface-subtle: #1c242f;
+  --text-ink: #eef2f6;
+  --text-ink-muted: #b0bac7;
+  --text-ink-soft: #8592a3;
+  --border-hairline: #27313f;
+  --color-primary: #7ab2f5;
+  --color-primary-ink: #0a192c;
+  --color-primary-soft: #18273a;
+  --color-red-line: #f08a8c;
+  --color-red-line-soft: #2c191c;
+  --color-positive: #6ed0a8;
+  --color-positive-soft: #142720;
+  --color-sample: #f0bc68;
+  --color-sample-soft: #2a2112;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    min-height: 100dvh;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+:root {
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes muner-view-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes muner-section-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes muner-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes muner-backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes muner-sheet-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes muner-sheet-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+
+@keyframes muner-modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes muner-modal-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.97);
+  }
+}
+
+@keyframes muner-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes muner-chip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes muner-shimmer {
+  0% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.48;
+  }
+}
+
+.animate-view-enter {
+  animation: muner-view-enter 260ms var(--ease-settle) both;
+}
+
+.animate-section-in {
+  animation: muner-section-in 280ms var(--ease-settle) both;
+}
+
+.animate-backdrop-in {
+  animation: muner-backdrop-in 180ms ease-out both;
+}
+
+.animate-backdrop-out {
+  animation: muner-backdrop-out 160ms ease-in both;
+}
+
+.animate-sheet-panel-in {
+  animation: muner-sheet-in 280ms var(--ease-settle) both;
+}
+
+.animate-sheet-panel-out {
+  animation: muner-sheet-out 170ms ease-in both;
+}
+
+@media (min-width: 640px) {
+  .animate-sheet-panel-in {
+    animation: muner-modal-in 240ms var(--ease-settle) both;
+  }
+
+  .animate-sheet-panel-out {
+    animation: muner-modal-out 160ms ease-in both;
+  }
+}
+
+.animate-toast-in {
+  animation: muner-toast-in 220ms var(--ease-settle) both;
+}
+
+.animate-chip-in {
+  animation: muner-chip-in 180ms var(--ease-settle) both;
+}
+
+.animate-skeleton {
+  animation: muner-shimmer 1.35s ease-in-out infinite;
+}
+
+.tap-press {
+  transition:
+    transform 150ms var(--ease-emphasized),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease,
+    box-shadow 180ms ease;
+}
+
+.tap-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+

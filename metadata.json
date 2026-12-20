@@ -1,0 +1,6 @@
+{
+  "name": "MUNer",
+  "description": "Clean Model UN position brief generator with scannable sections, absent-country filtering, saved conference presets, configurable proxy routing, and offline sample briefs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
