@@ -19,5 +19,5 @@ Clean, scannable Model UN position briefs designed for committee rooms on mobile
 
 ## Website 
 
-https://muner-monospace.ai.studio/
+- https://muner-monospace.ai.studio/
 
