@@ -421,7 +421,7 @@ export default function App() {
     return (
       <div className="min-h-dvh flex flex-col items-center justify-center gap-3 bg-canvas text-ink px-5">
         <div className="inline-flex items-baseline gap-2">
-          <span className="text-xl font-bold tracking-tight text-ink">MUNer</span>
+          <span className="font-mono text-xl font-bold tracking-tight text-ink">MUNer</span>
           <span className="font-mono text-[11px] font-normal text-ink-soft">
             by monospace
           </span>
@@ -452,7 +452,7 @@ export default function App() {
             onClick={() => setActiveTab('brief')}
             className="tap-press inline-flex items-baseline gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
           >
-            <span className="text-lg font-bold tracking-tight text-ink">MUNer</span>
+            <span className="font-mono text-lg font-bold tracking-tight text-ink">MUNer</span>
             <span className="font-mono text-[11px] font-normal text-ink-soft">
               by monospace
             </span>
@@ -490,7 +490,7 @@ export default function App() {
           <button
             type="button"
             onClick={handleNewBriefFocus}
-            className="tap-press h-9 px-4 rounded-lg bg-accent text-accent-ink text-xs font-semibold hover:opacity-95 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="tap-press h-9 px-4.5 rounded-full bg-accent text-accent-ink text-xs font-semibold hover:opacity-95 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             New Brief
           </button>
@@ -540,7 +540,7 @@ export default function App() {
               {errorMessage && (
                 <div
                   role="alert"
-                  className="animate-section-in bg-danger-soft border border-danger/25 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="animate-section-in bg-danger-soft border border-danger/25 rounded-3xl p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="flex items-start gap-2.5 text-sm text-danger leading-relaxed">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
@@ -549,7 +549,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleLoadOfflineSample}
-                    className="tap-press h-9 px-3.5 rounded-lg bg-surface border border-danger/30 text-xs font-semibold text-ink hover:bg-surface-subtle whitespace-nowrap shrink-0 self-start sm:self-center cursor-pointer"
+                    className="tap-press h-9 px-4 rounded-full bg-surface border border-danger/30 text-xs font-semibold text-ink hover:bg-surface-subtle whitespace-nowrap shrink-0 self-start sm:self-center cursor-pointer"
                   >
                     Load Offline Sample
                   </button>

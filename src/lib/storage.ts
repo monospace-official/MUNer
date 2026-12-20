@@ -9,7 +9,7 @@ const KEYS = {
   prep: 'muner_saved_briefs_v1',
   presets: 'muner_conference_presets_v1',
   proxy: 'muner_proxy_settings_v1',
-  theme: 'muner_theme_v1',
+  theme: 'muner_theme_v2',
 } as const;
 
 export const DEFAULT_PROXY_SETTINGS: ProxySettings = {
@@ -77,7 +77,7 @@ export function loadTheme(): ThemeMode {
   } catch {
     // Ignore storage errors
   }
-  return 'light';
+  return 'dark';
 }
 
 export function saveTheme(theme: ThemeMode): void {

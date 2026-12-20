@@ -35,7 +35,7 @@ export function SettingsView({
       </div>
 
       {/* Account & daily quota */}
-      <div className="bg-surface border border-hairline rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-surface border border-hairline rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="min-w-0">
           <h2 className="text-base font-semibold text-ink">Account</h2>
           <p className="text-xs text-ink-muted mt-1 truncate">
@@ -53,7 +53,7 @@ export function SettingsView({
           type="button"
           onClick={onSignOut}
           disabled={authBusy}
-          className="tap-press inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-xl border border-hairline text-xs font-medium text-ink hover:bg-surface-subtle disabled:opacity-50 shrink-0 self-start sm:self-center cursor-pointer whitespace-nowrap"
+          className="tap-press inline-flex items-center justify-center gap-1.5 h-10 px-4.5 rounded-full border border-hairline text-xs font-medium text-ink hover:bg-surface-subtle disabled:opacity-50 shrink-0 self-start sm:self-center cursor-pointer whitespace-nowrap"
         >
           {authBusy ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
@@ -65,7 +65,7 @@ export function SettingsView({
       </div>
 
       {/* Install App (PWA) */}
-      <div className="bg-surface border border-hairline rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-surface border border-hairline rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-base font-semibold text-ink">Install on Phone</h2>
           <p className="text-xs text-ink-muted mt-1 leading-relaxed max-w-sm">
@@ -78,7 +78,7 @@ export function SettingsView({
       </div>
 
       {/* Appearance */}
-      <div className="bg-surface border border-hairline rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-surface border border-hairline rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-base font-semibold text-ink">Appearance</h2>
           <p className="text-xs text-ink-muted mt-0.5">
@@ -88,12 +88,12 @@ export function SettingsView({
         <div
           role="group"
           aria-label="Theme selection"
-          className="inline-flex items-center p-1 rounded-xl bg-surface-subtle shrink-0 self-start sm:self-auto"
+          className="inline-flex items-center p-1 rounded-full bg-surface-subtle shrink-0 self-start sm:self-auto"
         >
           <button
             type="button"
             onClick={() => onChangeTheme('light')}
-            className={`tap-press inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-xs font-medium cursor-pointer whitespace-nowrap ${
+            className={`tap-press inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap ${
               theme === 'light'
                 ? 'bg-surface text-ink shadow-sm'
                 : 'text-ink-muted hover:text-ink'
@@ -105,7 +105,7 @@ export function SettingsView({
           <button
             type="button"
             onClick={() => onChangeTheme('dark')}
-            className={`tap-press inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-xs font-medium cursor-pointer whitespace-nowrap ${
+            className={`tap-press inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap ${
               theme === 'dark'
                 ? 'bg-surface text-ink shadow-sm'
                 : 'text-ink-muted hover:text-ink'
@@ -118,7 +118,7 @@ export function SettingsView({
       </div>
 
       {/* Saved Conference Presets */}
-      <div className="bg-surface border border-hairline rounded-2xl p-5 sm:p-6 space-y-4">
+      <div className="bg-surface border border-hairline rounded-3xl p-5 sm:p-6 space-y-4">
         <div className="flex items-baseline justify-between gap-2">
           <h2 className="text-base font-semibold text-ink">Saved Conference Presets</h2>
           <span className="text-xs text-ink-soft tabular-nums">{presets.length}</span>
@@ -143,7 +143,7 @@ export function SettingsView({
                   type="button"
                   onClick={() => onDeletePreset(preset.id)}
                   aria-label={`Delete preset ${preset.name}`}
-                  className="tap-press min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl text-ink-soft hover:text-danger hover:bg-danger-soft cursor-pointer shrink-0"
+                  className="tap-press min-h-[38px] min-w-[38px] flex items-center justify-center rounded-full text-ink-soft hover:text-danger hover:bg-danger-soft cursor-pointer shrink-0"
                 >
                   <Trash2 className="w-4 h-4" aria-hidden="true" />
                 </button>

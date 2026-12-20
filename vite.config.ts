@@ -12,14 +12,14 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
+        includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
           name: 'MUNer by monospace',
           short_name: 'MUNer',
           description: 'Clean Model UN position briefs, offline samples, and absent-country filtering by monospace.',
-          theme_color: '#1a4b84',
-          background_color: '#f5f6f8',
+          theme_color: '#141616',
+          background_color: '#141616',
           display: 'standalone',
           start_url: '/',
           scope: '/',

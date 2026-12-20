@@ -23,9 +23,9 @@ export function Toast({ notice, onDismiss }: ToastProps) {
     >
       <div
         key={notice.id}
-        className="pointer-events-auto animate-toast-in flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-ink text-canvas shadow-lg shadow-black/15"
+        className="pointer-events-auto animate-toast-in flex items-center justify-between gap-3 px-4 py-2.5 rounded-full bg-surface-subtle border border-hairline text-ink shadow-xl shadow-black/30"
       >
-        <span className="text-xs sm:text-sm font-medium leading-snug">
+        <span className="text-xs sm:text-sm font-medium leading-snug pl-1">
           {notice.message}
         </span>
         <div className="flex items-center gap-1 shrink-0">
@@ -36,7 +36,7 @@ export function Toast({ notice, onDismiss }: ToastProps) {
                 notice.onAction?.();
                 onDismiss();
               }}
-              className="tap-press min-h-[32px] px-2.5 rounded-lg text-xs font-semibold text-accent-ink bg-accent hover:opacity-90 cursor-pointer whitespace-nowrap"
+              className="tap-press min-h-[32px] px-3 rounded-full text-xs font-semibold text-accent-ink bg-accent hover:opacity-90 cursor-pointer whitespace-nowrap"
             >
               {notice.actionLabel}
             </button>
@@ -45,7 +45,7 @@ export function Toast({ notice, onDismiss }: ToastProps) {
             type="button"
             onClick={onDismiss}
             aria-label="Dismiss notification"
-            className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded-lg text-canvas/70 hover:text-canvas hover:bg-canvas/10 cursor-pointer transition-colors"
+            className="min-h-[32px] min-w-[32px] flex items-center justify-center rounded-full text-ink-muted hover:text-ink hover:bg-hairline/50 cursor-pointer transition-colors"
           >
             <X className="w-3.5 h-3.5" aria-hidden="true" />
           </button>

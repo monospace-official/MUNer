@@ -115,16 +115,16 @@ export function BriefDocument({
       <article
         aria-label="Generating position brief"
         aria-busy="true"
-        className="bg-surface border border-hairline rounded-2xl overflow-hidden animate-view-enter"
+        className="bg-surface border border-hairline rounded-3xl overflow-hidden animate-view-enter"
       >
         <div className="px-5 sm:px-8 pt-6 pb-5 border-b border-hairline space-y-3">
-          <div className="h-3.5 w-48 rounded-md bg-surface-subtle animate-skeleton" />
-          <div className="h-8 w-44 rounded-lg bg-surface-subtle animate-skeleton" />
-          <div className="h-4 w-3/4 rounded-md bg-surface-subtle animate-skeleton" />
+          <div className="h-3.5 w-48 rounded-full bg-surface-subtle animate-skeleton" />
+          <div className="h-8 w-44 rounded-xl bg-surface-subtle animate-skeleton" />
+          <div className="h-4 w-3/4 rounded-full bg-surface-subtle animate-skeleton" />
           <div className="pt-2 flex flex-wrap gap-2.5">
-            <div className="h-11 w-32 rounded-xl bg-surface-subtle animate-skeleton" />
-            <div className="h-11 w-36 rounded-xl bg-surface-subtle animate-skeleton" />
-            <div className="h-11 w-36 rounded-xl bg-surface-subtle animate-skeleton" />
+            <div className="h-11 w-32 rounded-full bg-surface-subtle animate-skeleton" />
+            <div className="h-11 w-36 rounded-full bg-surface-subtle animate-skeleton" />
+            <div className="h-11 w-36 rounded-full bg-surface-subtle animate-skeleton" />
           </div>
         </div>
         <div className="divide-y divide-hairline">
@@ -145,7 +145,7 @@ export function BriefDocument({
     return (
       <section
         aria-label="Ready for your brief"
-        className="bg-surface border border-hairline rounded-2xl px-6 sm:px-8 py-10 sm:py-12 animate-view-enter"
+        className="bg-surface border border-hairline rounded-3xl px-6 sm:px-8 py-10 sm:py-12 animate-view-enter"
       >
         <div className="max-w-lg">
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-ink">
@@ -181,7 +181,7 @@ export function BriefDocument({
     <article
       key={brief.id}
       aria-label="Position Brief"
-      className="bg-surface border border-hairline rounded-2xl overflow-hidden animate-view-enter"
+      className="bg-surface border border-hairline rounded-3xl overflow-hidden animate-view-enter"
     >
       {/* Clean editorial header — zero pill sandwiches */}
       <header className="px-5 sm:px-8 pt-6 pb-5 border-b border-hairline">
@@ -221,7 +221,7 @@ export function BriefDocument({
           <button
             type="button"
             onClick={handleCopyFull}
-            className="tap-press inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl bg-accent text-accent-ink text-sm font-medium hover:opacity-95 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="tap-press inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-accent text-accent-ink text-sm font-semibold hover:opacity-95 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             {copiedFull ? (
               <>
@@ -239,7 +239,7 @@ export function BriefDocument({
           <button
             type="button"
             onClick={() => onSaveToPrep(brief)}
-            className={`tap-press inline-flex items-center justify-center gap-2 h-11 px-4 rounded-xl border text-sm font-medium cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+            className={`tap-press inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full border text-sm font-medium cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               isSaved
                 ? 'bg-sage-soft border-sage/30 text-sage'
                 : 'bg-surface border-hairline text-ink hover:bg-surface-subtle'
@@ -261,7 +261,7 @@ export function BriefDocument({
           <button
             type="button"
             onClick={onOpenRosterFilter}
-            className="tap-press inline-flex items-center justify-center gap-2 h-11 px-3.5 rounded-xl bg-surface-subtle text-ink text-sm font-medium hover:bg-hairline/60 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="tap-press inline-flex items-center justify-center gap-2 h-11 px-4.5 rounded-full bg-surface-subtle text-ink text-sm font-medium hover:bg-hairline/60 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <Filter className="w-4 h-4 text-ink-muted" aria-hidden="true" />
             Filter Countries
@@ -274,7 +274,7 @@ export function BriefDocument({
         </div>
 
         {isOffline && (
-          <p className="mt-4 text-xs text-amber bg-amber-soft rounded-xl px-3.5 py-2.5 leading-relaxed">
+          <p className="mt-4 text-xs text-amber bg-amber-soft rounded-2xl px-4 py-3 leading-relaxed">
             Offline Sample Brief — runs completely on your device with no account or internet required.
           </p>
         )}
@@ -425,7 +425,7 @@ export function BriefDocument({
                         type="button"
                         onClick={() => onToggleEliminateCountry(countryName)}
                         title={`Remove ${countryName} (not in committee)`}
-                        className="tap-press animate-chip-in inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg border border-hairline bg-surface text-xs font-medium text-ink hover:border-danger/50 hover:text-danger hover:bg-danger-soft cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        className="tap-press animate-chip-in inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full border border-hairline bg-surface text-xs font-medium text-ink hover:border-danger/50 hover:text-danger hover:bg-danger-soft cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       >
                         <span>{countryName}</span>
                         <UserMinus className="w-3.5 h-3.5 text-ink-soft" aria-hidden="true" />
@@ -480,7 +480,7 @@ export function BriefDocument({
                   <button
                     type="button"
                     onClick={() => onToggleEliminateCountry(entry.country)}
-                    className="tap-press self-start inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg border border-hairline text-xs font-medium text-ink-muted hover:text-danger hover:border-danger/50 hover:bg-danger-soft whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="tap-press self-start inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-full border border-hairline text-xs font-medium text-ink-muted hover:text-danger hover:border-danger/50 hover:bg-danger-soft whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     aria-label={`Eliminate ${entry.country} from committee`}
                   >
                     <UserMinus className="w-3.5 h-3.5" aria-hidden="true" />
@@ -493,7 +493,7 @@ export function BriefDocument({
 
           {/* Shared absent countries recovery tray */}
           {eliminatedCount > 0 && (
-            <div className="mt-5 p-4 rounded-xl bg-surface-subtle animate-section-in">
+            <div className="mt-5 p-4 rounded-2xl bg-surface-subtle animate-section-in">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                 <span className="text-xs font-medium text-ink-muted tabular-nums">
                   Eliminated from committee ({eliminatedCount} of {Math.max(allCountries.length, eliminatedCount)})
@@ -513,7 +513,7 @@ export function BriefDocument({
                     key={countryName}
                     type="button"
                     onClick={() => onToggleEliminateCountry(countryName)}
-                    className="tap-press animate-chip-in inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-lg bg-surface border border-hairline text-xs text-ink-muted hover:text-ink hover:border-accent/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="tap-press animate-chip-in inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1 rounded-full bg-surface border border-hairline text-xs text-ink-muted hover:text-ink hover:border-accent/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     title={`Restore ${countryName}`}
                   >
                     <span className="line-through">{countryName}</span>
@@ -534,7 +534,7 @@ export function BriefDocument({
             <button
               type="button"
               onClick={handleCopyOpening}
-              className="tap-press inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg text-xs font-medium text-accent hover:bg-accent-soft whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="tap-press inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-full text-xs font-medium text-accent hover:bg-accent-soft whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {copiedOpening ? (
                 <>

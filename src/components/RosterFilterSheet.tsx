@@ -94,7 +94,7 @@ export function RosterFilterSheet({
         aria-hidden="true"
       />
       <div
-        className={`relative w-full sm:max-w-lg bg-surface border border-hairline rounded-t-3xl sm:rounded-2xl max-h-[85dvh] flex flex-col overflow-hidden shadow-2xl shadow-black/15 ${
+        className={`relative w-full sm:max-w-lg bg-surface border border-hairline rounded-t-3xl sm:rounded-3xl max-h-[85dvh] flex flex-col overflow-hidden shadow-2xl shadow-black/30 ${
           closing ? 'animate-sheet-panel-out' : 'animate-sheet-panel-in'
         }`}
       >
@@ -116,7 +116,7 @@ export function RosterFilterSheet({
             type="button"
             onClick={onClose}
             aria-label="Close roster filter"
-            className="tap-press min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-ink-muted hover:text-ink hover:bg-surface-subtle cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="tap-press min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full text-ink-muted hover:text-ink hover:bg-surface-subtle cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -134,7 +134,7 @@ export function RosterFilterSheet({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search countries in this brief…"
               aria-label="Search countries in this brief"
-              className="w-full h-10 pl-10 pr-3.5 rounded-xl bg-surface-subtle text-sm text-ink placeholder:text-ink-soft transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="w-full h-10 pl-10 pr-4 rounded-2xl bg-surface-subtle text-sm text-ink placeholder:text-ink-soft transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             />
           </div>
 
@@ -145,12 +145,12 @@ export function RosterFilterSheet({
               onChange={(e) => setCustomCountry(e.target.value)}
               placeholder="Add another absent country…"
               aria-label="Add custom absent country"
-              className="flex-1 h-10 px-3.5 rounded-xl bg-surface border border-hairline text-sm text-ink placeholder:text-ink-soft transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="flex-1 h-10 px-4 rounded-2xl bg-surface border border-hairline text-sm text-ink placeholder:text-ink-soft transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             />
             <button
               type="submit"
               disabled={!customCountry.trim()}
-              className="tap-press inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl bg-surface-subtle text-sm font-medium text-ink hover:bg-hairline/60 disabled:opacity-45 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="tap-press inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-surface-subtle text-sm font-medium text-ink hover:bg-hairline/60 disabled:opacity-45 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
               Mark absent
@@ -173,7 +173,7 @@ export function RosterFilterSheet({
             )}
           </div>
 
-          <div className="divide-y divide-hairline border border-hairline rounded-xl overflow-hidden">
+          <div className="divide-y divide-hairline border border-hairline rounded-2xl overflow-hidden">
             {filteredCountries.length === 0 ? (
               <p className="p-4 text-xs text-ink-soft text-center">
                 No matching countries found in this brief.
@@ -213,7 +213,7 @@ export function RosterFilterSheet({
           <button
             type="button"
             onClick={onClose}
-            className="tap-press h-11 px-5 rounded-xl bg-accent text-accent-ink text-sm font-semibold hover:opacity-95 cursor-pointer"
+            className="tap-press h-11 px-6 rounded-full bg-accent text-accent-ink text-sm font-semibold hover:opacity-95 cursor-pointer"
           >
             Done
           </button>

@@ -91,13 +91,13 @@ export function MyPrepView({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter by country, committee, agenda, or conference…"
             aria-label="Filter saved briefs"
-            className="w-full h-11 pl-10 pr-4 rounded-xl bg-surface border border-hairline text-sm text-ink placeholder:text-ink-soft transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="w-full h-11 pl-10 pr-4 rounded-2xl bg-surface border border-hairline text-sm text-ink placeholder:text-ink-soft transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           />
         </div>
       )}
 
       {briefs.length === 0 ? (
-        <div className="bg-surface border border-hairline rounded-2xl p-8 sm:p-10 text-center">
+        <div className="bg-surface border border-hairline rounded-3xl p-8 sm:p-10 text-center">
           <h2 className="text-base font-semibold text-ink">No saved briefs yet</h2>
           <p className="text-sm text-ink-muted mt-1.5 max-w-md mx-auto leading-relaxed">
             Generate a position brief, then tap “Save to My Prep” to keep it ready offline on this device.
@@ -105,17 +105,17 @@ export function MyPrepView({
           <button
             type="button"
             onClick={onStartNewBrief}
-            className="tap-press mt-5 h-11 px-5 rounded-xl bg-accent text-accent-ink text-sm font-semibold hover:opacity-95 cursor-pointer"
+            className="tap-press mt-5 h-11 px-6 rounded-full bg-accent text-accent-ink text-sm font-semibold hover:opacity-95 cursor-pointer"
           >
             Go to Brief Generator
           </button>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="bg-surface border border-hairline rounded-2xl p-8 text-center">
+        <div className="bg-surface border border-hairline rounded-3xl p-8 text-center">
           <p className="text-sm text-ink-muted">No saved briefs match “{query}”.</p>
         </div>
       ) : (
-        <div className="bg-surface border border-hairline rounded-2xl divide-y divide-hairline overflow-hidden">
+        <div className="bg-surface border border-hairline rounded-3xl divide-y divide-hairline overflow-hidden">
           {filtered.map((brief, index) => {
             const isOffline = brief.source.mode === 'offline_sample';
             const isActive = activeBriefId === brief.id;
@@ -168,7 +168,7 @@ export function MyPrepView({
                   <button
                     type="button"
                     onClick={() => onOpenBrief(brief)}
-                    className="tap-press inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl bg-surface-subtle text-xs font-medium text-ink hover:bg-hairline/60 cursor-pointer whitespace-nowrap"
+                    className="tap-press inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-surface-subtle text-xs font-medium text-ink hover:bg-hairline/60 cursor-pointer whitespace-nowrap"
                   >
                     Open
                     <ArrowUpRight className="w-3.5 h-3.5 text-ink-muted" aria-hidden="true" />
@@ -177,7 +177,7 @@ export function MyPrepView({
                     type="button"
                     onClick={() => handleCopy(brief)}
                     aria-label={`Copy ${brief.country} brief`}
-                    className="tap-press inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-xl border border-hairline text-ink-muted hover:text-ink hover:bg-surface-subtle cursor-pointer"
+                    className="tap-press inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-full border border-hairline text-ink-muted hover:text-ink hover:bg-surface-subtle cursor-pointer"
                   >
                     {copiedId === brief.id ? (
                       <Check className="w-4 h-4 text-sage animate-chip-in" aria-hidden="true" />
@@ -189,7 +189,7 @@ export function MyPrepView({
                     type="button"
                     onClick={() => onDeleteBrief(brief.id)}
                     aria-label={`Delete ${brief.country} brief`}
-                    className="tap-press inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-xl border border-hairline text-ink-muted hover:text-danger hover:border-danger/40 hover:bg-danger-soft cursor-pointer"
+                    className="tap-press inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-full border border-hairline text-ink-muted hover:text-danger hover:border-danger/40 hover:bg-danger-soft cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" aria-hidden="true" />
                   </button>

@@ -26,8 +26,8 @@ export function PWAInstallButton({ variant = 'card' }: PWAInstallButtonProps) {
         onClick={install}
         className={`tap-press inline-flex items-center justify-center gap-2 font-semibold cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
           variant === 'compact'
-            ? 'h-9 px-3.5 rounded-lg bg-surface-subtle text-ink text-xs hover:bg-hairline/60'
-            : 'h-11 px-5 rounded-xl bg-accent text-accent-ink text-sm hover:opacity-95'
+            ? 'h-9 px-4 rounded-full bg-surface-subtle text-ink text-xs hover:bg-hairline/60'
+            : 'h-11 px-5 rounded-full bg-accent text-accent-ink text-sm hover:opacity-95'
         }`}
       >
         <Download className="w-4 h-4" aria-hidden="true" />
@@ -44,8 +44,8 @@ export function PWAInstallButton({ variant = 'card' }: PWAInstallButtonProps) {
           onClick={() => setShowIOSGuide(true)}
           className={`tap-press inline-flex items-center justify-center gap-2 font-medium cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
             variant === 'compact'
-              ? 'h-9 px-3 rounded-lg border border-hairline text-ink text-xs hover:bg-surface-subtle'
-              : 'h-11 px-4 rounded-xl bg-surface-subtle text-ink text-sm hover:bg-hairline/60'
+              ? 'h-9 px-3.5 rounded-full border border-hairline text-ink text-xs hover:bg-surface-subtle'
+              : 'h-11 px-5 rounded-full bg-surface-subtle text-ink text-sm hover:bg-hairline/60'
           }`}
         >
           <Share className="w-4 h-4 text-ink-muted" aria-hidden="true" />
@@ -64,7 +64,7 @@ export function PWAInstallButton({ variant = 'card' }: PWAInstallButtonProps) {
               onClick={() => setShowIOSGuide(false)}
               aria-hidden="true"
             />
-            <div className="relative w-full sm:max-w-sm bg-surface border border-hairline rounded-t-3xl sm:rounded-2xl p-6 space-y-4 shadow-2xl shadow-black/15 animate-sheet-panel-in pb-safe">
+            <div className="relative w-full sm:max-w-sm bg-surface border border-hairline rounded-t-3xl sm:rounded-3xl p-6 space-y-4 shadow-2xl shadow-black/30 animate-sheet-panel-in pb-safe">
               <div className="flex items-start justify-between gap-3">
                 <h3 id="install-guide-title" className="text-base font-semibold text-ink">
                   Install MUNer on your phone
@@ -73,7 +73,7 @@ export function PWAInstallButton({ variant = 'card' }: PWAInstallButtonProps) {
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
                   aria-label="Close install instructions"
-                  className="tap-press min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-ink-muted hover:text-ink hover:bg-surface-subtle cursor-pointer"
+                  className="tap-press min-h-[36px] min-w-[36px] flex items-center justify-center rounded-full text-ink-muted hover:text-ink hover:bg-surface-subtle cursor-pointer"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -92,7 +92,7 @@ export function PWAInstallButton({ variant = 'card' }: PWAInstallButtonProps) {
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="tap-press w-full h-11 rounded-xl bg-accent text-accent-ink text-sm font-semibold hover:opacity-95 cursor-pointer"
+                className="tap-press w-full h-11 rounded-full bg-accent text-accent-ink text-sm font-semibold hover:opacity-95 cursor-pointer"
               >
                 Got it
               </button>

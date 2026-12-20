@@ -70,7 +70,7 @@ export function BriefComposer({
   return (
     <section
       aria-label="Brief Generator"
-      className="bg-surface border border-hairline rounded-2xl p-5 sm:p-6"
+      className="bg-surface border border-hairline rounded-3xl p-5 sm:p-6"
     >
       <div className="flex items-start justify-between gap-3 mb-5">
         <div>
@@ -103,20 +103,20 @@ export function BriefComposer({
         </div>
 
         {showSavePreset && (
-          <div className="mb-3 p-3 rounded-xl bg-surface-subtle space-y-2.5 animate-section-in">
+          <div className="mb-3 p-3.5 rounded-2xl bg-surface-subtle space-y-2.5 animate-section-in">
             <input
               type="text"
               value={presetTitle}
               onChange={(e) => setPresetTitle(e.target.value)}
               placeholder="Preset name (e.g. HMUN 2027 UNSC)"
               aria-label="Preset name"
-              className="w-full h-10 px-3 rounded-lg bg-surface border border-hairline text-sm text-ink placeholder:text-ink-soft transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="w-full h-10 px-4 rounded-2xl bg-surface border border-hairline text-sm text-ink placeholder:text-ink-soft transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             />
             <div className="flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowSavePreset(false)}
-                className="tap-press px-3 py-1.5 text-xs font-medium text-ink-muted hover:text-ink rounded-lg min-h-[36px] cursor-pointer"
+                className="tap-press px-3.5 py-1.5 text-xs font-medium text-ink-muted hover:text-ink rounded-full min-h-[36px] cursor-pointer"
               >
                 Cancel
               </button>
@@ -124,7 +124,7 @@ export function BriefComposer({
                 type="button"
                 onClick={handleConfirmSavePreset}
                 disabled={!committee.trim() || !agenda.trim()}
-                className="tap-press px-3.5 py-1.5 text-xs font-medium bg-accent text-accent-ink rounded-lg disabled:opacity-45 min-h-[36px] cursor-pointer"
+                className="tap-press px-4 py-1.5 text-xs font-semibold bg-accent text-accent-ink rounded-full disabled:opacity-45 min-h-[36px] cursor-pointer"
               >
                 Save conference preset
               </button>
@@ -143,7 +143,7 @@ export function BriefComposer({
               return (
                 <div
                   key={preset.id}
-                  className={`animate-chip-in inline-flex items-center rounded-lg border text-xs transition-colors duration-150 ${
+                  className={`animate-chip-in inline-flex items-center rounded-full border text-xs transition-colors duration-150 ${
                     isActive
                       ? 'bg-accent-soft border-accent/40 text-accent'
                       : 'bg-surface-subtle border-transparent text-ink hover:border-hairline'
@@ -152,7 +152,7 @@ export function BriefComposer({
                   <button
                     type="button"
                     onClick={() => onApplyPreset(preset)}
-                    className="tap-press px-3 py-2 font-medium truncate max-w-[190px] min-h-[36px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-l-lg"
+                    className="tap-press pl-3.5 pr-2 py-2 font-medium truncate max-w-[190px] min-h-[36px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-l-full"
                     title={`${preset.name} — ${preset.committee}`}
                   >
                     {preset.name}
@@ -161,7 +161,7 @@ export function BriefComposer({
                     type="button"
                     onClick={() => onDeletePreset(preset.id)}
                     aria-label={`Delete preset ${preset.name}`}
-                    className="tap-press pr-2 pl-1 py-2 text-ink-soft hover:text-danger min-h-[36px] flex items-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-r-lg"
+                    className="tap-press pr-2.5 pl-1 py-2 text-ink-soft hover:text-danger min-h-[36px] flex items-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-r-full"
                   >
                     <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
@@ -187,7 +187,7 @@ export function BriefComposer({
             placeholder="e.g. France"
             autoComplete="off"
             required
-            className="w-full h-11 px-3.5 rounded-xl bg-surface border border-hairline text-sm text-ink placeholder:text-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="w-full h-11 px-3.5 rounded-2xl bg-surface border border-hairline text-sm text-ink placeholder:text-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           />
           <datalist id="muner-countries-list">
             {UN_COUNTRIES.map((item) => (
@@ -209,7 +209,7 @@ export function BriefComposer({
             placeholder="e.g. UNSC — United Nations Security Council"
             autoComplete="off"
             required
-            className="w-full h-11 px-3.5 rounded-xl bg-surface border border-hairline text-sm text-ink placeholder:text-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="w-full h-11 px-3.5 rounded-2xl bg-surface border border-hairline text-sm text-ink placeholder:text-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           />
           <datalist id="muner-committees-list">
             {COMMITTEES.map((item) => (
@@ -229,7 +229,7 @@ export function BriefComposer({
             onChange={(e) => onChangeAgenda(e.target.value)}
             placeholder="e.g. Governance of Lethal Autonomous Weapons Systems (LAWS)"
             required
-            className="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-hairline text-sm text-ink placeholder:text-ink-soft resize-none leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="w-full px-3.5 py-2.5 rounded-2xl bg-surface border border-hairline text-sm text-ink placeholder:text-ink-soft resize-none leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           />
         </div>
 
@@ -243,7 +243,7 @@ export function BriefComposer({
             value={conferenceName}
             onChange={(e) => onChangeConferenceName(e.target.value)}
             placeholder="e.g. Geneva Collegiate MUN"
-            className="w-full h-10 px-3.5 rounded-xl bg-surface border border-hairline text-sm text-ink placeholder:text-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="w-full h-10 px-3.5 rounded-2xl bg-surface border border-hairline text-sm text-ink placeholder:text-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           />
         </div>
 
@@ -251,7 +251,7 @@ export function BriefComposer({
           <button
             type="submit"
             disabled={!canSubmit || isLoading || !isOnline}
-            className="tap-press w-full h-12 px-5 rounded-xl bg-accent text-accent-ink text-sm font-semibold inline-flex items-center justify-center gap-2 hover:opacity-95 disabled:opacity-45 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+            className="tap-press w-full h-12 px-6 rounded-full bg-accent text-accent-ink text-sm font-semibold inline-flex items-center justify-center gap-2 hover:opacity-95 disabled:opacity-45 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             {isLoading ? (
               <>
@@ -270,7 +270,7 @@ export function BriefComposer({
               type="button"
               onClick={onLoadOfflineSample}
               disabled={isLoading}
-              className="tap-press w-full h-11 px-4 rounded-xl bg-surface-subtle text-ink text-sm font-medium inline-flex items-center justify-center gap-2 hover:border-hairline border border-transparent hover:bg-hairline/50 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="tap-press w-full h-11 px-5 rounded-full bg-surface-subtle text-ink text-sm font-medium inline-flex items-center justify-center gap-2 hover:border-hairline border border-transparent hover:bg-hairline/50 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <FileText className="w-4 h-4 text-ink-muted" aria-hidden="true" />
               Load Offline Sample Brief
@@ -304,7 +304,7 @@ export function BriefComposer({
               onClick={() =>
                 onApplySamplePrompt(item.country, item.committee, item.agenda, item.conferenceName)
               }
-              className="tap-press text-left text-xs text-ink-muted hover:text-accent py-1.5 px-2 -mx-2 rounded-lg hover:bg-accent-soft truncate cursor-pointer min-h-[36px] flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="tap-press text-left text-xs text-ink-muted hover:text-accent py-1.5 px-3 -mx-3 rounded-full hover:bg-accent-soft truncate cursor-pointer min-h-[36px] flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {item.label}
             </button>

@@ -26,7 +26,7 @@ export function SignInScreen({
       <header className="h-14 border-b border-hairline bg-surface/85 backdrop-blur-md">
         <div className="max-w-5xl mx-auto h-full px-5 flex items-center justify-between gap-4">
           <div className="inline-flex items-baseline gap-2 whitespace-nowrap shrink-0">
-            <span className="text-lg font-bold tracking-tight text-ink">MUNer</span>
+            <span className="font-mono text-lg font-bold tracking-tight text-ink">MUNer</span>
             <span className="font-mono text-[11px] font-normal text-ink-soft">
               by monospace
             </span>
@@ -40,7 +40,7 @@ export function SignInScreen({
           <div className="bg-surface border border-hairline rounded-3xl p-7 sm:p-10 space-y-8">
             <div className="space-y-3">
               <div className="inline-flex items-baseline gap-2">
-                <span className="text-sm font-semibold text-accent">MUNer</span>
+                <span className="font-mono text-sm font-semibold text-accent">MUNer</span>
                 <span className="font-mono text-[11px] text-ink-soft">by monospace</span>
               </div>
               <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink text-balance leading-[1.12]">
@@ -69,7 +69,7 @@ export function SignInScreen({
               {errorMessage && (
                 <p
                   role="alert"
-                  className="text-xs text-danger bg-danger-soft rounded-xl px-3.5 py-2.5 leading-relaxed animate-section-in"
+                  className="text-xs text-danger bg-danger-soft rounded-2xl px-4 py-3 leading-relaxed animate-section-in"
                 >
                   {errorMessage}
                 </p>
@@ -79,7 +79,7 @@ export function SignInScreen({
                 type="button"
                 onClick={onSignIn}
                 disabled={authBusy}
-                className="tap-press w-full h-12 px-5 rounded-xl bg-accent text-accent-ink text-sm font-semibold inline-flex items-center justify-center gap-2.5 hover:opacity-95 disabled:opacity-55 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                className="tap-press w-full h-12 px-6 rounded-full bg-accent text-accent-ink text-sm font-semibold inline-flex items-center justify-center gap-2.5 hover:opacity-95 disabled:opacity-55 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
               >
                 {authBusy ? (
                   <>
